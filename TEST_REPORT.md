@@ -34,3 +34,6 @@ Editable board, placement palette, FEN import/export, castling, en passant, coun
 Custom position native/WASM/browser build 49997822578 passed. The playable game reuses the same White-perspective scale, negating the AI's Black-root score; it updates from completed AI searches and terminal results, resets on undo/new game, and avoids extra analysis searches. Pending UI regression.
 
 Final UI run 49998812685 passed custom analysis; stopped at a CSS serialization whitespace assertion (actual width:50%, expected width: 50%). Corrected assertion to compare numeric width. Production publication explicitly requested; full rerun and live checks pending.
+
+## V0.6 logger integration
+Pinned original logger development revision 808d501; separate generated logger-engine.js, no modification to chess or Connect Four. Native concurrency/file persistence, Node WASM and browser regression pipeline required before release. Browser events are synthetic and memory-only; actual logging, retention, filter and text formatting are C++.
