@@ -108,7 +108,7 @@ def run():
         expect(page.locator("#playStatus")).to_have_text("White to move", timeout=20000)
         expect(page.locator("#playLegal")).to_have_text("20")
         expect(page.locator("#playScore")).to_have_text("—")
-        expect(page.locator("#playEvalWhite")).to_have_attribute("style", re.compile("width: 50%"))
+        assert page.locator("#playEvalWhite").evaluate("(e)=>parseFloat(e.style.width)") == 50
         expect(page.locator("#playDepth")).to_have_value("5")
         expect(page.locator('#playDepth option[value="8"]')).to_have_count(1)
         page.locator("#playDepth").select_option("3")
@@ -130,7 +130,7 @@ def run():
         page.locator("#undoChess").click()
         expect(page.locator("#playHistory li")).to_have_count(0)
         expect(page.locator("#playScore")).to_have_text("—")
-        expect(page.locator("#playEvalWhite")).to_have_attribute("style", re.compile("width: 50%"))
+        assert page.locator("#playEvalWhite").evaluate("(e)=>parseFloat(e.style.width)") == 50
         expect(page.locator("#playLegal")).to_have_text("20")
         page.locator("#newGame").click()
         expect(page.locator("#playStatus")).to_have_text("White to move")

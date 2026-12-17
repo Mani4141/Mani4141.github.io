@@ -32,3 +32,5 @@ Editable board, placement palette, FEN import/export, castling, en passant, coun
 
 ## Game evaluation bar
 Custom position native/WASM/browser build 49997822578 passed. The playable game reuses the same White-perspective scale, negating the AI's Black-root score; it updates from completed AI searches and terminal results, resets on undo/new game, and avoids extra analysis searches. Pending UI regression.
+
+Final UI run 49998812685 passed custom analysis; stopped at a CSS serialization whitespace assertion (actual width:50%, expected width: 50%). Corrected assertion to compare numeric width. Production publication explicitly requested; full rerun and live checks pending.
