@@ -2,7 +2,7 @@
 import time,re
 from playwright.sync_api import sync_playwright, expect
 BASE="https://mani4141.github.io"
-VERSION="chess-9e6450e-r4"
+VERSION="chess-depth8-r1"
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     page=browser.new_page(viewport={"width":1440,"height":900})
@@ -23,6 +23,9 @@ with sync_playwright() as pw:
         print(path,r.status,len(r.body()))
     expect(page.locator("#playStatus")).to_have_text("White to move",timeout=30000)
     expect(page.locator("#playLegal")).to_have_text("20")
+    expect(page.locator("#playDepth")).to_have_value("5")
+    expect(page.locator('#playDepth option[value="8"]')).to_have_count(1)
+    page.locator("#playDepth").select_option("3")
     page.locator('[data-square="e2"]').click()
     expect(page.locator('[data-square="e4"]')).to_have_class(re.compile("target"))
     page.locator('[data-square="e4"]').click()

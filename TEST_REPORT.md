@@ -23,3 +23,6 @@ Added versioned browser asset URLs, explicit loading errors/retry, drag-and-drop
 
 ## V0.5 design validation
 Previous production live smoke test 49985679877 passed. Cream theme and chess presentation refreshed; new browser test verifies colors, visible original sprites and board sizing, and existing click/drag/undo/AI regressions. Screenshots captured for review by design workflow. Pending results.
+
+## Search allowance upgrade
+Shared source pin 095cff0; maximum 8 plies, default 5, browser 5M nodes. Native/WASM build and browser regression required before production. Eight-ply request tested against actual WASM with depth/node/time telemetry; no promise of completing all eight plies.

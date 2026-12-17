@@ -16,6 +16,7 @@ const create=require('../assets/native-engine.js');
  assert(!gplay('e2e5'));game=JSON.parse(gplay('e2e4'));assert.equal(game.side,-1);
  const legal=game.moves;game=JSON.parse(gai(2));assert(legal.includes(game.history[1]));assert.equal(game.side,1);assert(game.nodes>0);
  game=JSON.parse(gundo());assert.equal(game.board,start);assert.equal(game.history.length,0);
+ game=JSON.parse(gplay('e2e4'));const deeperLegal=game.moves;assert(!gai(9));const started=Date.now();game=JSON.parse(gai(8));assert(deeperLegal.includes(game.history[1]));assert(game.depth>=1&&game.depth<=8);assert(game.nodes<=5000001);console.log('Eight-ply request accepted: completed depth '+game.depth+', nodes '+game.nodes+', elapsed '+(Date.now()-started)+' ms');
  console.log('Playable legal chess WASM checks passed.');
  console.log('WebAssembly exports and original search smoke tests passed.');
 })().catch(e=>{console.error(e);process.exit(1)});

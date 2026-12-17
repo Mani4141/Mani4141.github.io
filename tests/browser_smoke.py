@@ -87,6 +87,9 @@ def run():
         page.goto(f"{BASE}/lab/play-chess.html")
         expect(page.locator("#playStatus")).to_have_text("White to move", timeout=20000)
         expect(page.locator("#playLegal")).to_have_text("20")
+        expect(page.locator("#playDepth")).to_have_value("5")
+        expect(page.locator('#playDepth option[value="8"]')).to_have_count(1)
+        page.locator("#playDepth").select_option("3")
         assert page.locator("#playBoard").bounding_box()["width"] >= 500
         expect(page.locator("#playBoard img:visible")).to_have_count(32)
         page.wait_for_function("Array.from(document.querySelectorAll('#playBoard img:not([hidden])')).every(e => e.complete && e.naturalWidth > 0)")
