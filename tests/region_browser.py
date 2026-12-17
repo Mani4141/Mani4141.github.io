@@ -1,0 +1,48 @@
+from playwright.sync_api import sync_playwright, expect
+BASE="http://127.0.0.1:8000"
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    page=browser.new_page(viewport={"width":1440,"height":900})
+    errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
+    page.goto(BASE+"/lab/regions.html")
+    expect(page.locator("#regionGrid button")).to_have_count(160)
+    cell=lambda x,y:page.locator(f'#regionGrid [data-x="{x}"][data-y="{y}"]')
+    def select(x,y,X,Y):
+        cell(x,y).click();cell(X,Y).click();page.locator("#regionFinalize").click()
+    def command(s):
+        page.locator("#regionCommand").fill(s);page.locator("#regionForm button").click()
+    command("Fill selection with grass")
+    expect(page.locator("#regionStatus")).to_contain_text("Finalize")
+    select(1,1,3,2)
+    command("Fill selection with stone")
+    expect(page.locator("#regionStatus")).to_have_text("6 tiles updated in the selected region.")
+    expect(page.locator('#regionGrid .region-art.stone[data-layer="1"]')).to_have_count(10)
+    expect(page.locator("#regionCount")).to_have_text("1 edits")
+    expect(page.locator("#regionDetails")).to_contain_text("1 matching transactions")
+    command("Show region history")
+    expect(page.locator("#regionTrace")).to_contain_text("1 matching transaction")
+    command("unsupported command")
+    expect(page.locator("#regionCount")).to_have_text("1 edits")
+    page.locator("#regionUndo").click()
+    expect(page.locator('#regionGrid .region-art.stone[data-layer="1"]')).to_have_count(4)
+    page.locator("#regionLayer").select_option("2")
+    select(1,1,3,2)
+    command("Add 3 coins")
+    expect(page.locator('#regionGrid .region-art.coin[data-layer="2"]')).to_have_count(4)
+    command("Add 9 coins")
+    expect(page.locator("#regionCount")).to_have_text("1 edits")
+    page.locator("#regionPaint").click()
+    page.locator("#regionTile").select_option("empty")
+    cell(1,1).click()
+    expect(page.locator('#regionGrid .region-art.coin[data-layer="2"]')).to_have_count(3)
+    page.locator("#regionReset").click()
+    expect(page.locator("#regionCount")).to_have_text("0 edits")
+    for width in [390,768,1440]:
+        page.set_viewport_size({"width":width,"height":844})
+        for route in ["lab/regions.html","projects/pewter.html","index.html","lab/index.html","projects/index.html"]:
+            page.goto(BASE+"/"+route)
+            expect(page.locator("h1").first).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),(width,route)
+    assert not errors,errors
+    browser.close()
+print("Independent region demo: selection, scoped edits, history, undo, invalid commands, layer separation and responsive routes passed.")

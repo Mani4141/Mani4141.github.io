@@ -37,3 +37,6 @@ Final UI run 49998812685 passed custom analysis; stopped at a CSS serialization 
 
 ## V0.6 logger integration
 Pinned original logger development revision 808d501; separate generated logger-engine.js, no modification to chess or Connect Four. Native concurrency/file persistence, Node WASM and browser regression pipeline required before release. Browser events are synthetic and memory-only; actual logging, retention, filter and text formatting are C++.
+
+## V0.7 independent Pewter research concept
+Historical commits f6d4d6a and 15664cb linked in case study. No team assets or source reused. Deterministic parser, no live AI. Three-layer grid, finalized selections, atomic diffs and scoped edit history. Pending browser regression; original game and lab repository untouched.
