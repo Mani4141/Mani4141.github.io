@@ -19,3 +19,6 @@ From the repository root, run `python -m http.server 8000` and open http://local
 - resume.html — synchronized with latest owner-provided résumé; resume.pdf — exact latest owner-provided PDF, verified against original Git blob SHA. The PDF contains the owner's phone number; HTML omits it.
 
 No API keys, paid services, tracking or private AutoJob artifacts. Do not copy private research or data into the public repository. Maintain the illustrative/synthetic labels. See DESIGN.md and PROJECT_CONTEXT.md for design and verification notes.
+
+## Original C++ engines (V0.3)
+See native/README.md for pinned source, build and limitations. Connect Four uses the original state-based C++ engine after WebAssembly build; chess has an experimental analysis page (not full legal gameplay). Run the site through HTTP; generated assets are committed after CI succeeds.

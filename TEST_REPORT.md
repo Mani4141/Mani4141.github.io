@@ -6,3 +6,6 @@ Browser, keyboard, accessibility, visual, direct-link, résumé-download and gam
 
 ## V0.2 browser baseline
 GitHub Actions run 49970102562 completed successfully on Ubuntu 24.04. Logs confirm desktop routes, hero/filters/all five experiments, mobile/tablet routes/navigation, résumé request, no-JavaScript content, and zero captured runtime errors passed. V0.2.1 browser regression passed in run 49971190286. Owner uploaded the original PDF in 3b5b5a9; verified matching Git blob SHA 5a18444cb3bc8647cddca38347204c9a030dbbb7 and SHA-256 a20b0e0e1a1e3d9ee78953f8593a2ef0a254ff77de8774d98e8e45d8a04d651c. Post-upload run 49972131749 was in progress at verification. No visual screenshots or full accessibility audit claimed.
+
+## V0.3 native engine validation
+Native C++ assertions, Node WASM checks and browser regressions added. Build and results pending; no claim of full chess legality. Generated asset must exist before merge.

@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright, expect
 BASE = os.getenv("PORTFOLIO_URL", "http://127.0.0.1:8000").rstrip("/")
 PAGES = ["index.html", "projects/index.html", "projects/autojob.html",
          "projects/chess.html", "projects/knock.html", "projects/ctf.html",
-         "lab/index.html", "notes/index.html", "notes/bitboards.html",
+         "lab/index.html", "lab/chess.html", "notes/index.html", "notes/bitboards.html",
          "notes/answer-routing.html", "notes/logging-boundaries.html",
          "journey/index.html", "resume.html"]
 
@@ -57,6 +57,7 @@ def run():
         page.locator("#tab-connect").click()
         expect(page.locator("#c4 button")).to_have_count(42)
         assert page.locator("#c4").bounding_box()["width"] > 100
+        expect(page.locator("#c4status")).to_have_text("Your turn. You are yellow.")
         page.locator("#c4 button").nth(3).click()
         expect(page.locator("#c4 .p1")).to_have_count(1)
         expect(page.locator("#c4 .p2")).to_have_count(1)
@@ -75,7 +76,13 @@ def run():
         page.locator("#tab-route").focus()
         page.keyboard.press("Home")
         expect(page.locator("#tab-bit")).to_have_attribute("aria-selected", "true")
-        print("Hero, filters and all five experiments passed")
+        page.goto(f"{BASE}/lab/chess.html")
+        expect(page.locator("#analyzeChess")).to_be_enabled(timeout=20000)
+        page.locator("#analyzeChess").click()
+        expect(page.locator("#chessMoves")).to_have_text("20", timeout=20000)
+        expect(page.locator("#chessCandidate")).not_to_have_text("—")
+        expect(page.locator(".analysis-square.chosen")).to_have_count(2)
+        print("Hero, filters, original WebAssembly Connect Four and chess analysis, and remaining experiments passed")
         for width in [390, 768, 820]:
             page.set_viewport_size({"width": width, "height": 844})
             for route in ["index.html", "projects/index.html", "projects/chess.html",

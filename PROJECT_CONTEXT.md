@@ -13,3 +13,6 @@ Four flagship static dossiers, six selected repository links, three static engin
 
 ## Pending
 Owner portrait and hobbies, approved project images and research paper, deeper personal contribution details and benchmark verification. Original C++ chess browser port (requires correctness testing and WebAssembly feasibility work), real public activity integration, complete cross-browser/accessibility/performance audit. Preserve public source boundaries and label conceptual visuals. No invented results.
+
+## V0.3 original-code migration
+Connect Four original depth-six Negamax extracted and adapted, chess original magic bitboards/state move generation/evaluation/Negamax exposed in limited analysis preview. JavaScript game recreation removed. Original repositories unchanged. Full chess legality and browser compilation/CI verification remain release gates. See native/README.md.
