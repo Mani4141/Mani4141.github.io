@@ -42,3 +42,5 @@ Pinned original logger development revision 808d501; separate generated logger-e
 Historical commits f6d4d6a and 15664cb linked in case study. No team assets or source reused. Deterministic parser, no live AI. Three-layer grid, finalized selections, atomic diffs and scoped edit history. Pending browser regression; original game and lab repository untouched.
 
 Region demo revision 2: original 2025 discussions recovered, December integration b333d88 inspected, chat-first UI with sample region, separate box conversations, world-coordinate history across overlapping boxes/layers and live snapshots. Example parser remains offline. New regression pending.
+
+Revision 3: original 16px sprite sheet and tile IDs verified against current public Pewter source. Source-linked preview only; no custom art files copied. Expanded 24×14 scene, compact dark editor/chat, fruit and slime commands, historical box-size and tile-ID queries. Artwork fallback if external image unavailable. Production asset permission and browser validation pending.
