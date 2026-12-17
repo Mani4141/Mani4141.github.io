@@ -21,7 +21,8 @@ def run():
             assert response and response.ok, route
             expect(page.locator("h1").first).to_be_visible()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), route
-        print("Desktop routes passed")
+            assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(247, 243, 234)", route
+        print("Desktop routes and cream palette passed")
         page.goto(f"{BASE}/index.html")
         expect(page.locator("#searchCount")).to_have_text("0 / 4 leaves")
         for _ in range(4):
@@ -86,6 +87,10 @@ def run():
         page.goto(f"{BASE}/lab/play-chess.html")
         expect(page.locator("#playStatus")).to_have_text("White to move", timeout=20000)
         expect(page.locator("#playLegal")).to_have_text("20")
+        assert page.locator("#playBoard").bounding_box()["width"] >= 500
+        expect(page.locator("#playBoard img:visible")).to_have_count(32)
+        page.wait_for_function("Array.from(document.querySelectorAll('#playBoard img:not([hidden])')).every(e => e.complete && e.naturalWidth > 0)")
+        assert page.locator('[data-square="a1"]').evaluate("(e)=>getComputedStyle(e).backgroundColor") != page.locator('[data-square="h1"]').evaluate("(e)=>getComputedStyle(e).backgroundColor")
         page.locator('[data-square="e2"]').click()
         expect(page.locator('[data-square="e4"]')).to_have_class(re.compile("target"))
         page.locator('[data-square="e5"]').click()

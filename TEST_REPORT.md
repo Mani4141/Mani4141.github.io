@@ -20,3 +20,6 @@ V0.4.1 shared core and browser integration passed (run 49975960462); compiled as
 
 ## Production chess interaction hotfix
 Added versioned browser asset URLs, explicit loading errors/retry, drag-and-drop and live public-site smoke test. Prior deployed build succeeded; user reported unable to move. Cause not confirmed. New test validates public page and both input modes.
+
+## V0.5 design validation
+Previous production live smoke test 49985679877 passed. Cream theme and chess presentation refreshed; new browser test verifies colors, visible original sprites and board sizing, and existing click/drag/undo/AI regressions. Screenshots captured for review by design workflow. Pending results.

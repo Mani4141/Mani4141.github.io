@@ -1,0 +1,28 @@
+name: Portfolio design regression
+on:
+  push:
+    branches: [develop]
+    paths: ['assets/site.css','assets/chess-play.js','lab/play-chess.html','.github/workflows/design-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  design:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Test the committed assets
+        run: |
+          python -m http.server 8000 >/tmp/portfolio-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          python tests/browser_smoke.py
+          python tests/design_screens.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: warm-paper-preview
+          path: /tmp/portfolio-preview/

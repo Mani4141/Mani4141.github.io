@@ -2,7 +2,7 @@
 import time,re
 from playwright.sync_api import sync_playwright, expect
 BASE="https://mani4141.github.io"
-VERSION="chess-9e6450e-r2"
+VERSION="chess-9e6450e-r3"
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     page=browser.new_page(viewport={"width":1440,"height":900})
