@@ -22,3 +22,5 @@ Playable chess adaptation added on develop, preserving original analysis and Con
 
 ## V0.4.1
 Moved legal chess implementation to Chess-with-Ai develop/legal-chess. Portfolio deletes local legal-chess.h and chess source copies, and builds against pinned upstream shared core. Original evaluation and search bodies verified upstream. Fixed browser worker calling zero-argument WASM functions with undefined. CI pending.
+
+Budget-only update: chess desktop 5M nodes, WASM 1M nodes; max depth five and original evaluation unchanged. User requested deferring further engine optimization.

@@ -8,4 +8,4 @@ Build with Python 3, Git, Clang, Node, activated Emscripten 3.1.64:
 `bash native/build.sh`
 Tests run natively, in Node WASM, and in Chromium CI before the generated asset is published to develop. No backend or paid service; no JavaScript fallback.
 
-Chess limitations: current-position draw claims only, common insufficient-material cases, no rare dead-position adjudication. Depth capped at five and 200k nodes. See upstream engine/README.md.
+Chess limitations: current-position draw claims only, common insufficient-material cases, no rare dead-position adjudication. Depth capped at five and 1 million browser nodes. See upstream engine/README.md.
