@@ -40,3 +40,5 @@ Pinned original logger development revision 808d501; separate generated logger-e
 
 ## V0.7 independent Pewter research concept
 Historical commits f6d4d6a and 15664cb linked in case study. No team assets or source reused. Deterministic parser, no live AI. Three-layer grid, finalized selections, atomic diffs and scoped edit history. Pending browser regression; original game and lab repository untouched.
+
+Region demo revision 2: original 2025 discussions recovered, December integration b333d88 inspected, chat-first UI with sample region, separate box conversations, world-coordinate history across overlapping boxes/layers and live snapshots. Example parser remains offline. New regression pending.
