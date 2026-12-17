@@ -1,29 +1,19 @@
-# V0.1 browser test report
+# V0.2 validation
 
-Chromium via Playwright, HTML injected into Chromium (local navigation blocked by environment). Desktop 1440×1000 and mobile 390×844.
+Static generation checks passed: 12 HTML pages, 200 local link/resource references, unique IDs per page, one main element per page, and five preserved lab panes. Original experiment implementation copied from V0.1.1; only query-string selection added. Previous V0.1 browser test results do not automatically validate this release.
 
-- PASS: Four project cards
-- PASS: Six public archive entries
-- PASS: Research filter shows one project
-- PASS: Chess dossier opens with video link
-- PASS: Escape closes dialog
-- PASS: Bitboard clears to zero
-- PASS: High bit accurate (BigInt)
-- PASS: 64 bits set correctly
-- PASS: Center preset
-- PASS: All three searches find optimal 16-step path on empty grid
-- PASS: Default obstacle grid has route
-- PASS: Connect Four human and AI moves
-- PASS: Connect Four reset
-- PASS: Signal slider changes plot and label
-- PASS: Answer-routing review example
-- PASS: Keyboard tab navigation
-- PASS: Engineering note opens
-- PASS: Résumé PDF one page
-- PASS: Résumé PDF omits phone and unverified users claim
-- PASS: No mobile horizontal page overflow
-- PASS: Mobile menu opens
-- PASS: Mobile menu closes after navigation
-- PASS: No JavaScript errors
+Browser, keyboard, accessibility, visual, direct-link, résumé-download and gameplay regression tests are required before merging. No live deployment or browser validation claimed for V0.2 yet.
 
-Not verified: live hosting, full cross-browser testing, original C++ chess engine, formal accessibility or Lighthouse audit, external link availability.
+## V0.2 browser baseline
+GitHub Actions run 49970102562 completed successfully on Ubuntu 24.04. Logs confirm desktop routes, hero/filters/all five experiments, mobile/tablet routes/navigation, résumé request, no-JavaScript content, and zero captured runtime errors passed. V0.2.1 browser regression passed in run 49971190286. Owner uploaded the original PDF in 3b5b5a9; verified matching Git blob SHA 5a18444cb3bc8647cddca38347204c9a030dbbb7 and SHA-256 a20b0e0e1a1e3d9ee78953f8593a2ef0a254ff77de8774d98e8e45d8a04d651c. Post-upload run 49972131749 was in progress at verification. No visual screenshots or full accessibility audit claimed.
+
+## V0.3 native engine validation
+Native C++ assertions, Node WASM checks and browser regressions added. Build and results pending; no claim of full chess legality. Generated asset must exist before merge.
+
+## V0.4 tests
+Added native perft and rules fixtures, WASM gameplay roundtrip, browser play/illegal destination/AI reply/undo checks. Pending CI verification.
+
+## V0.4.1
+V0.4 browser run 49974663563 failed at worker initialization (undefined argument passed to zero-argument cwrap function); native and Node checks passed. Fixed dispatch and moved engine source upstream. New native/WASM/browser run required.
+
+V0.4.1 shared core and browser integration passed (run 49975960462); compiled asset published in a60e354. User confirmed desktop gameplay. Budget-only update pins upstream 7076b75; fresh CI pending.
