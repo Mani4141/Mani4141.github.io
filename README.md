@@ -25,3 +25,6 @@ See native/README.md for pinned source, build and limitations. Connect Four uses
 
 ## V0.4 playable chess
 Open lab/play-chess.html after the tested generated WebAssembly asset is updated. The original generator and evaluator are reused, with a new C++ rules/state layer and full-state Negamax adaptation. See native/README.md for limitations.
+
+## Shared chess source (V0.4.1)
+The chess repository now owns the engine. The portfolio links a pinned commit in native/chess-revision.txt, not a local rules fork. No build needed for users after CI publishes the compiled asset.

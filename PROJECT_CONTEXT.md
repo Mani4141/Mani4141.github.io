@@ -19,3 +19,6 @@ Connect Four original depth-six Negamax extracted and adapted, chess original ma
 
 ## V0.4
 Playable chess adaptation added on develop, preserving original analysis and Connect Four. Rules and search changes are in native/legal-chess.h, with browser worker and legal move highlighting. Original repositories untouched. Build/test gate pending.
+
+## V0.4.1
+Moved legal chess implementation to Chess-with-Ai develop/legal-chess. Portfolio deletes local legal-chess.h and chess source copies, and builds against pinned upstream shared core. Original evaluation and search bodies verified upstream. Fixed browser worker calling zero-argument WASM functions with undefined. CI pending.

@@ -12,3 +12,6 @@ Native C++ assertions, Node WASM checks and browser regressions added. Build and
 
 ## V0.4 tests
 Added native perft and rules fixtures, WASM gameplay roundtrip, browser play/illegal destination/AI reply/undo checks. Pending CI verification.
+
+## V0.4.1
+V0.4 browser run 49974663563 failed at worker initialization (undefined argument passed to zero-argument cwrap function); native and Node checks passed. Fixed dispatch and moved engine source upstream. New native/WASM/browser run required.
