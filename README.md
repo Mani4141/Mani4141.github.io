@@ -16,6 +16,6 @@ From the repository root, run `python -m http.server 8000` and open http://local
 - assets/site.css — common design and responsive layout
 - assets/site.js — navigation, project filters, diagrams and hero demonstration
 - assets/lab.js — original lab logic, plus direct experiment links
-- resume.html — synchronized with latest owner-provided résumé; resume.pdf — previous file until original PDF is uploaded by owner. Do not release until PDF is replaced.
+- resume.html — synchronized with latest owner-provided résumé; resume.pdf — exact latest owner-provided PDF, verified against original Git blob SHA. The PDF contains the owner's phone number; HTML omits it.
 
 No API keys, paid services, tracking or private AutoJob artifacts. Do not copy private research or data into the public repository. Maintain the illustrative/synthetic labels. See DESIGN.md and PROJECT_CONTEXT.md for design and verification notes.
