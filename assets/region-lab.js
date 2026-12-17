@@ -73,10 +73,10 @@ $('regionClear').onclick=()=>{anchor=preview=focus=null;activeId=null;render()};
 $('regionSelect').onclick=()=>{mode='select';activeId=null;anchor=preview=focus=null;render()};$('regionPaint').onclick=()=>{mode='paint';anchor=preview=null;render()};
 layer.onchange=render;$('regionUndo').onclick=()=>{const e=edits.pop();if(!e)return;for(const d of e.diffs)world[e.layer][idx(d.x,d.y)]=d.before;status.textContent='Undid transaction #'+e.id+'.';render()};
 $('regionReset').onclick=setup;$('regionForm').onsubmit=e=>{e.preventDefault();const input=$('regionCommand');const value=input.value;execute(value);if(active())input.value=''};for(const b of document.querySelectorAll('[data-command]'))b.onclick=()=>{$('regionCommand').value=b.dataset.command;$('regionCommand').focus()};setup();
-// The exact sheet is linked to the public research repository for review, not copied into this portfolio.
-const spriteURL='https://raw.githubusercontent.com/nameA42/Pewter-The-Platformer/83e2239b8d7555639ef1e29912b91cefdd88556c/public/phaserAssets/pewterPlatformerTilesetExtended.png';
+// Original sprite sheet bundled with team permission; see assets/pewter/README.md.
+const spriteURL='../assets/pewter/tileset.png?v=030cb51';
 const sprite=new Image(),assetNote=$('regionAssetStatus');
-sprite.onload=()=>{document.documentElement.style.setProperty('--pewter-sheet','url("'+spriteURL+'")');document.documentElement.classList.add('pewter-sprites');assetNote.firstChild.textContent='Original Pewter sprite sheet · source-linked development preview. '};
-sprite.onerror=()=>{assetNote.firstChild.textContent='Original sprite source unavailable; using built-in illustrative artwork. '};
+sprite.onload=()=>{document.documentElement.style.setProperty('--pewter-sheet','url("'+spriteURL+'")');document.documentElement.classList.add('pewter-sprites');assetNote.firstChild.textContent='Original Pewter sprite sheet · used with team permission. '};
+sprite.onerror=()=>{assetNote.firstChild.textContent='Original sprite file unavailable; using built-in illustrative artwork. '};
 sprite.src=spriteURL;
 })();

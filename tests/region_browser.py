@@ -5,6 +5,8 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={"width":1440,"height":900})
     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
     page.goto(BASE+"/lab/regions.html")
+    expect(page.locator("html")).to_have_class("pewter-sprites",timeout=15000)
+    assert page.locator(".region-art.coin").first.evaluate("(e)=>getComputedStyle(e).backgroundImage").find("tileset.png") >= 0
     expect(page.locator("#regionGrid button")).to_have_count(336)
     cell=lambda x,y:page.locator(f'#regionGrid [data-x="{x}"][data-y="{y}"]')
     def select(x,y,X,Y):

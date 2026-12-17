@@ -44,3 +44,5 @@ Historical commits f6d4d6a and 15664cb linked in case study. No team assets or s
 Region demo revision 2: original 2025 discussions recovered, December integration b333d88 inspected, chat-first UI with sample region, separate box conversations, world-coordinate history across overlapping boxes/layers and live snapshots. Example parser remains offline. New regression pending.
 
 Revision 3: original 16px sprite sheet and tile IDs verified against current public Pewter source. Source-linked preview only; no custom art files copied. Expanded 24×14 scene, compact dark editor/chat, fruit and slime commands, historical box-size and tile-ID queries. Artwork fallback if external image unavailable. Production asset permission and browser validation pending.
+
+Revision 3 region and design regressions passed (50015320641, 50015320713). Manvir confirmed permission from the research team. Revision 4 bundles the exact original sprite sheet locally (verified Git blob 030cb519d8398c2482a67de8a05b03737871c62f), updates attribution and tests sprite loading. Production publication explicitly requested; live verification pending.
