@@ -17,6 +17,7 @@ const create=require('../assets/native-engine.js');
  const legal=game.moves;game=JSON.parse(gai(2));assert(legal.includes(game.history[1]));assert.equal(game.side,1);assert(game.nodes>0);
  game=JSON.parse(gundo());assert.equal(game.board,start);assert.equal(game.history.length,0);
  game=JSON.parse(gplay('e2e4'));const deeperLegal=game.moves;assert(!gai(9));const started=Date.now();game=JSON.parse(gai(8));assert(deeperLegal.includes(game.history[1]));assert(game.depth>=1&&game.depth<=8);assert(game.nodes<=5000001);console.log('Eight-ply request accepted: completed depth '+game.depth+', nodes '+game.nodes+', elapsed '+(Date.now()-started)+' ms');
+ const pos=call('chess_position_analyze','string',['string','number','number']);const fen='7k/8/8/8/8/8/Q7/K7 w - - 0 1';const w=JSON.parse(pos(fen,1,3)),bl=JSON.parse(pos(fen,-1,3));assert(w.score>0&&w.bestMove&&w.depth>0);assert(bl.hypothetical&&bl.bestMove);assert(JSON.parse(pos('bad',1,2)).error);assert.equal(JSON.parse(pos('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1',-1,2)).status,1);console.log('Custom position WASM analysis and validation passed.');
  console.log('Playable legal chess WASM checks passed.');
  console.log('WebAssembly exports and original search smoke tests passed.');
 })().catch(e=>{console.error(e);process.exit(1)});

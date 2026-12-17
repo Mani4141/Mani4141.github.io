@@ -57,6 +57,7 @@ EXPORT int c4_choose(const char* raw,int player){
 
 EXPORT int chess_move_count(const char* raw,int color){return raw?ChessEngine::originalMoveCount(raw,color):-1;}
 EXPORT int chess_analyze(const char* raw,int color,int depth){return raw?ChessEngine::originalAnalyze(raw,color,depth):-1;}
+EXPORT const char* chess_position_analyze(const char* fen,int color,int depth){chessResult=ChessEngine::analyzePosition(fen?fen:"",color,depth);return chessResult.c_str();}
 EXPORT int chess_nodes(){return ChessEngine::analysisNodes();}
 EXPORT int chess_score(){return ChessEngine::analysisScore();}
 EXPORT const char* game_chess_reset(){ChessEngine::reset();return chessSnapshot();}

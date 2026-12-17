@@ -9,3 +9,5 @@ Build with Python 3, Git, Clang, Node, activated Emscripten 3.1.64:
 Tests run natively, in Node WASM, and in Chromium CI before the generated asset is published to develop. No backend or paid service; no JavaScript fallback.
 
 Chess limitations: current-position draw claims only, common insufficient-material cases, no rare dead-position adjudication. Maximum eight plies, default five on the website, 5 million browser nodes. See upstream engine/README.md.
+
+Custom legal FEN analysis runs in its own worker and returns White-perspective scores, legal best moves for the actual turn and hypothetical opposite turn, depth, nodes and terminal status. Five million nodes per side, max depth eight. Original pseudo-legal exports retained for legacy regression checks.

@@ -26,3 +26,6 @@ Previous production live smoke test 49985679877 passed. Cream theme and chess pr
 
 ## Search allowance upgrade
 Shared source pin 095cff0; maximum 8 plies, default 5, browser 5M nodes. Native/WASM build and browser regression required before production. Eight-ply request tested against actual WASM with depth/node/time telemetry; no promise of completing all eight plies.
+
+## Custom position analysis
+Editable board, placement palette, FEN import/export, castling, en passant, counters, both-side nonmutating legal analysis, white-perspective score and separate hypothetical recommendation. Tests for invalid FEN, terminal positions, UI editing and original gameplay. Pending compiled build.
