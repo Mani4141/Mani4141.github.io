@@ -50,3 +50,6 @@ Revision 3 region and design regressions passed (50015320641, 50015320713). Manv
 Revision 5: replaced open-ended editor and command parser with four deterministic, independently reproducible steps based on December recording. Seed four blocks, fill 50 empty cells in the 9×6 box, inspect a 16×11 overlapping box, and retrieve 54 coordinate-matched events. Original sprites preserved; decorative collectibles/enemies are intentionally positioned above platforms or ground. Added research explanations and explicit offline replay disclosure. CI pending.
 
 Revision 6: guided example adapted from the historical tile fill to two grass platforms, three coins, two fruit and two slime enemies within the selection. Every added object has a supporting platform, no terrain collision, and no out-of-box edits. Five seed tile events and twelve new tile events (17 total) verified by new regression assertions. CI pending.
+
+## V0.8 AutoJob workflow showcase
+Independently authored four-stage guided example with invented candidate, companies and evidence. Illustrative skill coverage and tag relevance, prewritten grounded draft, simulated readback, unresolved required field, no submission. Private AutoJob repository inspected for architecture only; no private data, code, screenshots, credentials or actual analytics copied. Regression pending.
