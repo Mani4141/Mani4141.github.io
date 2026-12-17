@@ -1,4 +1,4 @@
-# Manvir Sohi — Engineering Lab / V0.2
+# Manvir Sohi — Engineering Lab / V0.2.1
 
 Static, dependency-free personal portfolio hosted with GitHub Pages. Production uses main; review work uses develop.
 
@@ -16,6 +16,6 @@ From the repository root, run `python -m http.server 8000` and open http://local
 - assets/site.css — common design and responsive layout
 - assets/site.js — navigation, project filters, diagrams and hero demonstration
 - assets/lab.js — original lab logic, plus direct experiment links
-- resume.html and resume.pdf — unchanged public résumé draft
+- resume.html — synchronized with latest owner-provided résumé; resume.pdf — previous file until original PDF is uploaded by owner. Do not release until PDF is replaced.
 
 No API keys, paid services, tracking or private AutoJob artifacts. Do not copy private research or data into the public repository. Maintain the illustrative/synthetic labels. See DESIGN.md and PROJECT_CONTEXT.md for design and verification notes.
