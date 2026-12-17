@@ -12,3 +12,6 @@ Source: https://github.com/Mani4141/Connect-4/blob/main/classes/Connect4.cpp (bl
 Chess: https://github.com/Mani4141/Chess-with-Ai/blob/main/classes/Chess.cpp (blob 47cf8ff0b4bf19e8ecd69a4892a5f8da4ad37a41)
 MagicBitBoard.h: cb65fcb1fd30a3ddee3d994dd922c95be2219ef7
 bitboard.h: 02457ed75fca8ca765ac2eac804212a73e080fe9
+
+## V0.4 legal play extension
+Desktop audit: Chess.cpp lines 234–402 checks ownership, geometry and blockers, but not king safety; lines 975–983 are terminal stubs; FENtoBoard loads placement only. Original state generator and evaluator are still extracted unchanged. legal-chess.h adds a position (turn, rights, EP, clocks), legal filtering using original magic attack lookups, special moves, mate/stalemate, common insufficient-material draws, 75-move/fivefold automatic draws, current-position 50-move/threefold claims, undo and iterative full-state Negamax with a 200k node budget. Original pseudo-legal analysis stays separate. Not a claim of complete FIDE adjudication: intended-move draw claims and rare dead positions are not implemented. Tests include start-position perft through depth 4, Kiwipete and endgame perft through depth 3, special moves, terminal positions and AI legality. Original desktop repos untouched.

@@ -1,11 +1,12 @@
 """Chromium smoke and interaction tests. Run against python -m http.server 8000."""
 import os
+import re
 from playwright.sync_api import sync_playwright, expect
 
 BASE = os.getenv("PORTFOLIO_URL", "http://127.0.0.1:8000").rstrip("/")
 PAGES = ["index.html", "projects/index.html", "projects/autojob.html",
          "projects/chess.html", "projects/knock.html", "projects/ctf.html",
-         "lab/index.html", "lab/chess.html", "notes/index.html", "notes/bitboards.html",
+         "lab/index.html", "lab/chess.html", "lab/play-chess.html", "notes/index.html", "notes/bitboards.html",
          "notes/answer-routing.html", "notes/logging-boundaries.html",
          "journey/index.html", "resume.html"]
 
@@ -82,11 +83,28 @@ def run():
         expect(page.locator("#chessMoves")).to_have_text("20", timeout=20000)
         expect(page.locator("#chessCandidate")).not_to_have_text("—")
         expect(page.locator(".analysis-square.chosen")).to_have_count(2)
+        page.goto(f"{BASE}/lab/play-chess.html")
+        expect(page.locator("#playStatus")).to_have_text("White to move", timeout=20000)
+        expect(page.locator("#playLegal")).to_have_text("20")
+        page.locator('[data-square="e2"]').click()
+        expect(page.locator('[data-square="e4"]')).to_have_class(re.compile("target"))
+        page.locator('[data-square="e5"]').click()
+        expect(page.locator("#playHistory li")).to_have_count(0)
+        page.locator('[data-square="e4"]').click()
+        expect(page.locator("#playHistory li")).to_contain_text("e2e4", timeout=30000)
+        expect(page.locator("#playStatus")).to_have_text(re.compile("White to move"), timeout=30000)
+        expect(page.locator("#playNodes")).not_to_have_text("—")
+        page.locator("#undoChess").click()
+        expect(page.locator("#playHistory li")).to_have_count(0)
+        expect(page.locator("#playLegal")).to_have_text("20")
+        page.locator("#newGame").click()
+        expect(page.locator("#playStatus")).to_have_text("White to move")
+        print("Playable chess worker, legal highlights, AI reply and undo passed")
         print("Hero, filters, original WebAssembly Connect Four and chess analysis, and remaining experiments passed")
         for width in [390, 768, 820]:
             page.set_viewport_size({"width": width, "height": 844})
             for route in ["index.html", "projects/index.html", "projects/chess.html",
-                          "lab/index.html?experiment=connect", "notes/index.html", "journey/index.html"]:
+                          "lab/index.html?experiment=connect", "lab/play-chess.html", "notes/index.html", "journey/index.html"]:
                 page.goto(f"{BASE}/{route}")
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), (width, route)
             page.goto(f"{BASE}/index.html")

@@ -16,3 +16,6 @@ Owner portrait and hobbies, approved project images and research paper, deeper p
 
 ## V0.3 original-code migration
 Connect Four original depth-six Negamax extracted and adapted, chess original magic bitboards/state move generation/evaluation/Negamax exposed in limited analysis preview. JavaScript game recreation removed. Original repositories unchanged. Full chess legality and browser compilation/CI verification remain release gates. See native/README.md.
+
+## V0.4
+Playable chess adaptation added on develop, preserving original analysis and Connect Four. Rules and search changes are in native/legal-chess.h, with browser worker and legal move highlighting. Original repositories untouched. Build/test gate pending.

@@ -22,3 +22,6 @@ No API keys, paid services, tracking or private AutoJob artifacts. Do not copy p
 
 ## Original C++ engines (V0.3)
 See native/README.md for pinned source, build and limitations. Connect Four uses the original state-based C++ engine after WebAssembly build; chess has an experimental analysis page (not full legal gameplay). Run the site through HTTP; generated assets are committed after CI succeeds.
+
+## V0.4 playable chess
+Open lab/play-chess.html after the tested generated WebAssembly asset is updated. The original generator and evaluator are reused, with a new C++ rules/state layer and full-state Negamax adaptation. See native/README.md for limitations.

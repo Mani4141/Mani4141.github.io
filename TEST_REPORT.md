@@ -9,3 +9,6 @@ GitHub Actions run 49970102562 completed successfully on Ubuntu 24.04. Logs conf
 
 ## V0.3 native engine validation
 Native C++ assertions, Node WASM checks and browser regressions added. Build and results pending; no claim of full chess legality. Generated asset must exist before merge.
+
+## V0.4 tests
+Added native perft and rules fixtures, WASM gameplay roundtrip, browser play/illegal destination/AI reply/undo checks. Pending CI verification.

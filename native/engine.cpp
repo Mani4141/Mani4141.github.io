@@ -103,6 +103,11 @@ EXPORT int chess_score(){return chessScore;}
 #ifdef NATIVE_TEST
 #include <cassert>
 #include <iostream>
+#include <stdexcept>
+#endif
+#include "legal-chess.h"
+
+#ifdef NATIVE_TEST
 int main(){
     std::string board(42,'0');
     assert(connect.dropInState(board,0,0)&&board[35]=='1');
@@ -130,6 +135,7 @@ int main(){
     int best=chess_analyze(start.c_str(),1,2);assert(best>=0&&chess_nodes()>0);
     bool found=false;for(auto m:chess.generateAllMoves(start,1))if(m.from*64+m.to==best)found=true;assert(found);
     assert(chess_analyze(start.c_str(),1,4)==-1);
+    legalchess::tests();
     std::cout<<"Native C++ checks passed: Connect Four state, win/block/terminal, chess opening, magic lookups and search.\n";
 }
 #endif
