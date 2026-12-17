@@ -29,3 +29,6 @@ Shared source pin 095cff0; maximum 8 plies, default 5, browser 5M nodes. Native/
 
 ## Custom position analysis
 Editable board, placement palette, FEN import/export, castling, en passant, counters, both-side nonmutating legal analysis, white-perspective score and separate hypothetical recommendation. Tests for invalid FEN, terminal positions, UI editing and original gameplay. Pending compiled build.
+
+## Game evaluation bar
+Custom position native/WASM/browser build 49997822578 passed. The playable game reuses the same White-perspective scale, negating the AI's Black-root score; it updates from completed AI searches and terminal results, resets on undo/new game, and avoids extra analysis searches. Pending UI regression.

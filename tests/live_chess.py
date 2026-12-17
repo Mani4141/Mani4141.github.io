@@ -2,7 +2,7 @@
 import time,re
 from playwright.sync_api import sync_playwright, expect
 BASE="https://mani4141.github.io"
-VERSION="chess-depth8-r1"
+VERSION="chess-eval-r1"
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     page=browser.new_page(viewport={"width":1440,"height":900})
@@ -23,6 +23,8 @@ with sync_playwright() as pw:
         print(path,r.status,len(r.body()))
     expect(page.locator("#playStatus")).to_have_text("White to move",timeout=30000)
     expect(page.locator("#playLegal")).to_have_text("20")
+    expect(page.locator("#playScore")).to_have_text("—")
+    expect(page.locator("#playEvalWhite")).to_have_attribute("style", re.compile("width: 50%"))
     expect(page.locator("#playDepth")).to_have_value("5")
     expect(page.locator('#playDepth option[value="8"]')).to_have_count(1)
     page.locator("#playDepth").select_option("3")
@@ -31,6 +33,9 @@ with sync_playwright() as pw:
     page.locator('[data-square="e4"]').click()
     expect(page.locator("#playHistory li")).to_contain_text("e2e4",timeout=30000)
     expect(page.locator("#playStatus")).to_contain_text("White to move",timeout=30000)
+    expect(page.locator("#playScore")).not_to_have_text("—")
+    assert page.locator("#playEvalWhite").evaluate("(e)=>parseFloat(e.style.width)") >= 0
+    assert page.locator("#playEvalWhite").evaluate("(e)=>parseFloat(e.style.width)") <= 100
     page.locator("#newGame").click()
     expect(page.locator("#playStatus")).to_have_text("White to move")
     source=page.locator('[data-square="d2"]')
