@@ -17,3 +17,6 @@ Added native perft and rules fixtures, WASM gameplay roundtrip, browser play/ill
 V0.4 browser run 49974663563 failed at worker initialization (undefined argument passed to zero-argument cwrap function); native and Node checks passed. Fixed dispatch and moved engine source upstream. New native/WASM/browser run required.
 
 V0.4.1 shared core and browser integration passed (run 49975960462); compiled asset published in a60e354. User confirmed desktop gameplay. Budget-only update pins upstream 7076b75; fresh CI pending.
+
+## Production chess interaction hotfix
+Added versioned browser asset URLs, explicit loading errors/retry, drag-and-drop and live public-site smoke test. Prior deployed build succeeded; user reported unable to move. Cause not confirmed. New test validates public page and both input modes.

@@ -99,6 +99,9 @@ def run():
         expect(page.locator("#playLegal")).to_have_text("20")
         page.locator("#newGame").click()
         expect(page.locator("#playStatus")).to_have_text("White to move")
+        page.locator('[data-square="d2"]').drag_to(page.locator('[data-square="d4"]'))
+        expect(page.locator("#playHistory li")).to_contain_text("d2d4", timeout=30000)
+        expect(page.locator("#playStatus")).to_have_text(re.compile("White to move"), timeout=30000)
         print("Playable chess worker, legal highlights, AI reply and undo passed")
         print("Hero, filters, original WebAssembly Connect Four and chess analysis, and remaining experiments passed")
         for width in [390, 768, 820]:
