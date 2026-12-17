@@ -2,7 +2,7 @@
 import time,re
 from playwright.sync_api import sync_playwright, expect
 BASE="https://mani4141.github.io"
-VERSION="chess-9e6450e-r3"
+VERSION="chess-9e6450e-r4"
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     page=browser.new_page(viewport={"width":1440,"height":900})
@@ -30,7 +30,20 @@ with sync_playwright() as pw:
     expect(page.locator("#playStatus")).to_contain_text("White to move",timeout=30000)
     page.locator("#newGame").click()
     expect(page.locator("#playStatus")).to_have_text("White to move")
-    page.locator('[data-square="d2"]').drag_to(page.locator('[data-square="d4"]'))
+    source=page.locator('[data-square="d2"]')
+    target=page.locator('[data-square="d4"]')
+    source.scroll_into_view_if_needed()
+    a=source.bounding_box()
+    b=target.bounding_box()
+    page.mouse.move(a["x"]+a["width"]/2,a["y"]+a["height"]/2)
+    page.mouse.down()
+    page.mouse.move(b["x"]+b["width"]/2,b["y"]+b["height"]/2,steps=8)
+    expect(page.locator(".chess-drag-piece")).to_have_count(1)
+    expect(source.locator("img")).to_be_hidden()
+    assert page.locator(".chess-drag-piece").evaluate("(e)=>getComputedStyle(e).opacity")=="1"
+    assert source.evaluate("(e)=>getComputedStyle(e).boxShadow")=="none"
+    page.mouse.up()
+    expect(page.locator(".chess-drag-piece")).to_have_count(0)
     expect(page.locator("#playHistory li")).to_contain_text("d2d4",timeout=30000)
     expect(page.locator("#playStatus")).to_contain_text("White to move",timeout=30000)
     assert not errors,errors

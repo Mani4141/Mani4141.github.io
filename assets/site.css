@@ -121,3 +121,16 @@ body{background:var(--paper)}
 @media(max-width:820px){.chess-workspace{grid-template-columns:1fr;gap:22px}.chess-stage{max-width:620px;width:100%;margin:auto}.chess-console{max-width:620px;width:100%;margin:auto}.chess-title-row{display:block}.chess-title-row .project-link{margin-top:12px}.chess-title{padding-top:24px}}
 @media(max-width:480px){.chess-frame{padding:5px;border-radius:5px}.chess-title{margin-bottom:14px}.chess-player{padding-block:7px}.player-mark{width:34px;height:34px;flex-basis:34px}.chess-title-row h1{font-size:2.45rem}.chess-metrics strong{font-size:21px}.console-panel{padding:15px}}
 @media(prefers-reduced-motion:reduce){.status-dot{animation:none!important}}
+
+/* V0.5.1 direct piece interaction: no native drag ghost or pointer focus box. */
+.chess-studio .play-board{touch-action:none}
+.chess-studio .play-board button{touch-action:none}
+.chess-studio .play-board button.chosen,.chess-studio .play-board button.chosen:hover,.chess-studio .play-board button[data-movable=true]:hover{box-shadow:none}
+.chess-studio .play-board .chosen.light{background:#E3D6A3}
+.chess-studio .play-board .chosen.dark{background:#A9B579}
+.chess-studio .play-board button[data-movable=true]{cursor:grab}
+.chess-studio .play-board button[data-movable=true]:active{cursor:grabbing}
+.chess-studio .play-board button:focus:not(:focus-visible){outline:none}
+.chess-studio .play-board button:focus-visible{outline:2px dashed #34473C;outline-offset:-4px}
+.chess-studio .play-board .drag-source .chess-piece{visibility:hidden}
+.chess-drag-piece{position:fixed;transform:translate(-50%,-50%);z-index:10000;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;max-width:none;background:transparent;border:0;outline:0;opacity:1;filter:drop-shadow(0 4px 3px #0003)}
